@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    
+<nav>
+    <a href="index.html">Home</a>
+    <a href="admin.html">Admin Dashboard</a>
+    <a href="students.html">Registered Students</a>
+</nav>
+
+</header>
+
+<section>
+    <h2>Add New College Event</h2>
+
+    <form id="eventForm">
+        <label>Event Name:</label>
+        <input type="text" id="eventName" required>
+
+        <label>Event Date:</label>
+        <input type="date" id="eventDate" required>
+
+        <label>Event Venue:</label>
+        <input type="text" id="eventVenue" required>
+
+        <button type="submit">Add Event</button>
+    </form>
+
+    <p id="status"></p>
+</section>
+
+<section>
+    <h2>Manage Events</h2>
+    <div id="eventList"></div>
+</section>
+
+<script>
+let events = JSON.parse(localStorage.getItem("collegeEvents")) || [];
+
+function displayEvents() {
+    const list = document.getElementById("eventList");
+    list.innerHTML = "";
+
+    events.forEach((event, index) => {
+        list.innerHTML += `
+            <div class="event">
+                <h3>${event.name}</h3>
+                <p>Date: ${event.date}</p>
+                <p>Venue: ${event.venue}</p>
+
+                <button onclick="editEvent(${index})">
+                    Edit
+                </button>
+
+                <button onclick="deleteEvent(${index})">
+                    Delete
+                </button>
+            </div>
+        `;
+    });
+}
+
+document.getElementById("eventForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const event = {
+        name: document.getElementById("eventName").value,
+        date: document.getElementById("eventDate").value,
+        venue: document.getElementById("eventVenue").value
+    };
+
+    events.push(event);
+
+    localStorage.setItem("collegeEvents", JSON.stringify(events));
+
+    document.getElementById("status").innerText =
+        "Event added successfully!";
+
+    this.reset();
+
+    displayEvents();
+});
+
+function deleteEvent(index) {
+    events.splice(index, 1);
+
+    localStorage.setItem("collegeEvents", JSON.stringify(events));
+
+    displayEvents();
+}
+
+function editEvent(index) {
+    const event = events[index];
+
+    document.getElementById("eventName").value = event.name;
+    document.getElementById("eventDate").value = event.date;
+    document.getElementById("eventVenue").value = event.venue;
+
+    deleteEvent(index);
+}
+
+displayEvents();
+</script>
+
+</body>
+</html>

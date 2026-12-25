@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>College Event Management System</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#register">Registration</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Welcome to College Events</h2>
+        <p>Manage and participate in college events easily.</p>
+        <button onclick="showEvents()">Explore Events</button>
+    </section>
+
+    
+<section id="events">
+    <h2>Upcoming Events</h2>
+
+    <div id="dynamicEvents">
+        <!-- Events will appear here -->
+    </div>
+</section>
+
+
+        <div class="event">
+            <h3>Technical Fest</h3>
+            <p>Date: 20 January 2027</p>
+            <p>Venue: College Auditorium</p>
+            <button onclick="selectEvent('Technical Fest')">
+                Register
+            </button>
+        </div>
+
+        <div class="event">
+            <h3>Cultural Day</h3>
+            <p>Date: 5 February 2027</p>
+            <p>Venue: College Ground</p>
+            <button onclick="selectEvent('Cultural Day')">
+                Register
+            </button>
+        </div>
+
+        <div class="event">
+            <h3>Sports Meet</h3>
+            <p>Date: 18 February 2027</p>
+            <p>Venue: Sports Complex</p>
+            <button onclick="selectEvent('Sports Meet')">
+                Register
+            </button>
+        </div>
+    </section>
+
+    <section id="register">
+        <h2>Student Registration</h2>
+
+        <form id="registrationForm">
+
+            <label>Student Name:</label>
+            <input type="text" name="name" required>
+
+            <label>USN:</label>
+            <input type="text" name="usn" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Select Event:</label>
+            <select name="event" id="eventSelect" required>
+                <option value="">Choose Event</option>
+                <option>Technical Fest</option>
+                <option>Cultural Day</option>
+                <option>Sports Meet</option>
+            </select>
+
+            <button type="submit">Submit Registration</button>
+
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <footer>
+        <p>College Event Management System | CSE Department</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
